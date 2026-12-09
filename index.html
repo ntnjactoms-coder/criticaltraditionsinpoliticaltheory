@@ -233,7 +233,7 @@ main{min-width:0}section{background:var(--white);border:1px solid var(--line);bo
 
   function getEntryLabel(row, idx){
     const dateVal = (dateColIdx !== -1 && row[dateColIdx]) ? row[dateColIdx] : ("Entry #" + (idx + 1));
-    const extraIdx = headers.findIndex((h, i) => i !== dateColIdx && /topic|unit|title|summary/i.test(h));
+    const extraIdx = headers.findIndex((h, i) => i !== dateColIdx && !/glossary|quer(y|ies)/i.test(h) && /topic|unit|title|summary|desc/i.test(h));
     if(extraIdx !== -1 && row[extraIdx]){
       const snippet = row[extraIdx].length > 42 ? row[extraIdx].slice(0, 42) + "…" : row[extraIdx];
       return dateVal + " — " + snippet;
@@ -281,7 +281,7 @@ main{min-width:0}section{background:var(--white);border:1px solid var(--line);bo
     statusEl.textContent = "Viewing entry " + (currentIdx + 1) + " of " + rows.length + ".";
 
     const fieldsHtml = headers.map((h, i) => {
-      if(i === dateColIdx) return "";
+      if(i === dateColIdx || /glossary|quer(y|ies)/i.test(h)) return "";
       const val = row[i] ? escapeHtml(row[i]) : "—";
       return '<div><div class="diary-field-label">' + escapeHtml(h) + '</div><div class="diary-field-val">' + val + '</div></div>';
     }).join("");
